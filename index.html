@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Construtoras | Guilherme Schepanski</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#e9dccd">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Construtoras">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Italiana&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-900:#16211a; --green-800:#1c2a21; --green-700:#263829;
+    --cream:#f4f0e8; --paper:#faf8f4; --ink:#1d211e; --ink-3:#7b7f78; --line:#e4ddd0;
+    --gold:#c49a6c; --gold-2:#d8b48a;
+    --display:"Italiana","Cormorant Garamond",Georgia,serif;
+    --serif:"Cormorant Garamond",Georgia,serif;
+    --sans:"Manrope",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--sans);background:var(--cream);color:var(--ink);min-height:100dvh;-webkit-tap-highlight-color:transparent}
+
+  /* Topo */
+  header{
+    position:relative;overflow:hidden;color:var(--green-900);text-align:center;
+    background:linear-gradient(160deg,#e9dccd 0%,#dcc6b0 55%,#cfb59b 100%);
+    padding:calc(22px + env(safe-area-inset-top)) 22px 50px;
+  }
+  header::after{ /* brilho dourado que passa */
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);
+    transform:translateX(-100%);animation:brilho 5s ease-in-out 1s infinite;
+  }
+  .logo{width:min(220px,62vw);height:auto;filter:brightness(0) opacity(.82);opacity:0;animation:surgir .9s ease-out .1s forwards}
+  .divisor{width:0;height:1px;background:#8f6a43;margin:12px auto 8px;animation:linha .9s ease-out .5s forwards}
+  h1{font-family:var(--display);font-weight:400;font-size:1.55rem;letter-spacing:2px;opacity:0;animation:surgir .8s ease-out .6s forwards}
+  .sub{margin-top:3px;font-size:.6rem;letter-spacing:3.5px;text-transform:uppercase;color:#7a5a3a;opacity:0;animation:surgir .8s ease-out .75s forwards}
+
+  /* Busca */
+  .busca-wrap{position:sticky;top:0;z-index:5;padding:0 16px;margin-top:-28px}
+  .busca{
+    max-width:640px;margin:0 auto;display:flex;align-items:center;gap:10px;
+    background:var(--paper);border:1px solid var(--line);border-radius:999px;
+    padding:0 8px 0 18px;height:56px;box-shadow:0 12px 30px rgba(22,33,26,.16);
+    transition:box-shadow .25s,border-color .25s;
+  }
+  .busca:focus-within{border-color:var(--gold);box-shadow:0 12px 30px rgba(22,33,26,.2),0 0 0 4px rgba(196,154,108,.18)}
+  .busca svg{flex:0 0 20px;color:var(--gold)}
+  .busca input{flex:1;min-width:0;border:0;background:transparent;font:500 1rem var(--sans);color:var(--ink);outline:none}
+  .busca input::placeholder{color:#a3a69f}
+  .limpar{border:0;background:var(--cream);color:var(--ink-3);width:38px;height:38px;border-radius:50%;font-size:1.2rem;cursor:pointer;display:none}
+  .limpar.on{display:block}
+  .busca-wrap{transition:padding .2s}
+  body.rolou .busca-wrap{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:12px;background:linear-gradient(var(--cream) 75%,rgba(244,240,232,0))}
+
+  main{max-width:640px;margin:0 auto;padding:26px 16px calc(40px + env(safe-area-inset-bottom))}
+  .rotulo{display:flex;align-items:center;gap:12px;margin:8px 4px 12px;font-size:.66rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--ink-3)}
+  .rotulo::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* Recentes */
+  #recentes{display:flex;gap:8px;overflow-x:auto;padding:2px 4px 14px;scrollbar-width:none}
+  #recentes::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--cream);background:var(--green-800);border:1px solid rgba(196,154,108,.45);border-radius:999px;padding:9px 16px 9px 10px;font-size:.78rem;font-weight:600;letter-spacing:.8px;transition:transform .2s,background .2s}
+  .chip i{width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--green-900);font-style:normal;font-size:.7rem;display:grid;place-items:center}
+  .chip:active{transform:scale(.96)}
+  @media (hover:hover){.chip:hover{background:var(--green-700);transform:translateY(-2px)}}
+
+  /* Lista */
+  .grade{display:grid;grid-template-columns:1fr;gap:10px}
+  @media (min-width:560px){.grade{grid-template-columns:1fr 1fr}}
+  .letra{grid-column:1/-1;font-family:var(--display);font-size:1.5rem;color:var(--gold);margin:12px 6px -2px}
+  .item{
+    position:relative;display:flex;align-items:center;gap:14px;min-height:68px;
+    padding:12px 14px;border-radius:14px;text-decoration:none;color:var(--ink);
+    background:var(--paper);border:1px solid var(--line);
+    box-shadow:0 2px 6px rgba(22,33,26,.04);
+    opacity:0;transform:translateY(14px);animation:entrar .5s cubic-bezier(.2,.7,.2,1) forwards;
+    transition:transform .2s ease,box-shadow .25s ease,border-color .25s ease,background .25s;
+    overflow:hidden;
+  }
+  .item .ini{
+    flex:0 0 44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    font-family:var(--serif);font-size:1.2rem;font-weight:500;color:var(--gold-2);
+    background:linear-gradient(135deg,var(--green-700),var(--green-900));
+    border:1px solid rgba(196,154,108,.5);transition:transform .3s;
+  }
+  .item .txt{flex:1;min-width:0}
+  .item strong{display:block;font-size:.9rem;font-weight:700;letter-spacing:1.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item small{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:.72rem;color:var(--ink-3)}
+  .item small::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,#7b7f78)}
+  .item .seta{color:var(--gold);font-size:1.4rem;font-weight:300;transition:transform .25s}
+  .item::after{ /* onda ao tocar */
+    content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(196,154,108,.28) 0,transparent 60%);
+    opacity:0;transition:opacity .4s;
+  }
+  .item.toque::after{opacity:1;transition:none}
+  .item:active{transform:scale(.98)}
+  @media (hover:hover){
+    .item:hover{border-color:var(--gold);box-shadow:0 12px 26px rgba(22,33,26,.12);transform:translateY(-2px)}
+    .item:hover .seta{transform:translateX(4px)}
+    .item:hover .ini{transform:rotate(-8deg) scale(1.06)}
+  }
+  .item:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  mark{background:rgba(196,154,108,.35);color:inherit;border-radius:3px}
+
+  .vazio{display:none;text-align:center;padding:40px 10px;color:var(--ink-3)}
+  .vazio b{display:block;font-family:var(--serif);font-size:1.4rem;font-weight:500;color:var(--ink);margin-bottom:4px}
+  footer{text-align:center;font-size:.66rem;letter-spacing:2px;color:var(--ink-3);padding:10px 0 30px}
+
+  @keyframes surgir{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes linha{to{width:44px}}
+  @keyframes entrar{to{opacity:1;transform:none}}
+  @keyframes brilho{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="logo.png" alt="Guilherme Schepanski Imóveis">
+  <div class="divisor"></div>
+  <h1>Construtoras</h1>
+  <p class="sub">Materiais e acesso rápido</p>
+</header>
+
+<div class="busca-wrap">
+  <label class="busca">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Buscar construtora…" autocomplete="off" enterkeyhint="go" aria-label="Buscar construtora">
+    <button class="limpar" id="limpar" type="button" aria-label="Limpar busca">×</button>
+  </label>
+</div>
+
+<main>
+  <section id="blocoRecentes" hidden>
+    <div class="rotulo">Usadas recentemente</div>
+    <div id="recentes"></div>
+  </section>
+
+  <div class="rotulo"><span id="contagem"></span></div>
+  <div class="grade" id="lista"></div>
+  <div class="vazio" id="vazio"><b>Nenhuma construtora encontrada</b>Tente outro nome.</div>
+</main>
+<footer>GUILHERME SCHEPANSKI · USO PESSOAL</footer>
+
+<script>
+/* Para adicionar uma construtora: inclua uma linha ["NOME", "LINK"], */
+const CONSTRUTORAS = [
+  ["PLAENGE", "https://drive.google.com/drive/folders/1McVFF31XENBU5IxAG4a1OmE6SavQxfkL"],
+  ["HACASA", "https://ciser.sharepoint.com/:f:/s/SHARED-HACASA/EljcaRZEVWdBkNO7jrhN2Q8BMZ9n1S7az4y9imRkfc0YSw?e=Ltgeum"],
+  ["BARALINZ - JACOB", "https://drive.google.com/drive/folders/1RD7daVrjrVZsQQ2AHp_qfjK5xS9VVAlW?usp=drive_link"],
+  ["WETZEL", "https://drive.google.com/drive/folders/12RhNweLye_AdJlPi7xA4CPJIbcjanjVf?usp=drive_link"],
+  ["LHW", "https://drive.google.com/drive/folders/1XMqiHvPfKX-RD250Vsz1dW1sgSJULBhV"],
+  ["WECON", "https://drive.google.com/drive/mobile/folders/143ZywYH66EYuPL-RfH11S13yhH7uavfj"],
+  ["VIPLAN", "https://drive.google.com/drive/folders/1Jy6CljqGHzNQxxuC7lvJYfafPEJtDB39"],
+  ["INOVAR", "https://drive.google.com/drive/folders/15STr_Aqt_GrvjTt2Z7Us_zYzlTQCxHaw"],
+  ["CAMPOS", "https://drive.google.com/drive/mobile/folders/1w66C1gCDc7wMUnxKrHEj6MtzgXlDVf61?usp=sharing"],
+  ["AXIA", "https://drive.google.com/drive/folders/1Fhu9wH_1e4_hy1zvO1X58SG6S2OY6qJk"],
+  ["FABRO HASS", "https://drive.google.com/drive/folders/1Kz6YXwiIC2LD0RT7qpHDPrakJyobs0pW"],
+  ["SETTE", "https://drive.google.com/drive/folders/1RXabWUVPpB5jVh7bfT_GXaiJt59d9mvA?usp=sharing"],
+  ["KAWA", "https://drive.google.com/drive/folders/15tLTsSxCt9YHrgwBsrIY04Qxv6Umjqdx"],
+  ["CONVISA", "https://drive.google.com/drive/folders/1Xwi3OdHloMgQFQonoiFP_tQ9wRsTLgU2"],
+  ["VETTER", "https://drive.google.com/drive/folders/1Xwi3OdHloMgQFQonoiFP_tQ9wRsTLgU2"],
+  ["RV", "https://drive.google.com/drive/folders/1Tqvuzb8MUY6Q72tSYe1FrlqRVUCV0sjh?usp=drive_link"],
+  ["CIDADE DAS ÁGUAS", "https://drive.google.com/drive/folders/10kiRHIICqRWeAGe7JdlfGVrYsk9oO-qW?usp=drive_link"],
+  ["SCELTAS", "https://drive.google.com/drive/folders/1erkD-GOD1QTAB9zOsD8cQmMH8x-Yjpmu"],
+  ["DAXO", "https://drive.google.com/drive/folders/1b-9O4SC9dMt_PaESIqBupM4q5wM0MeJE"],
+  ["OREN", "https://drive.google.com/drive/folders/19TQC5ex3n16nPM0BxLjFRoCcv3PhtyQy?usp=drive_link"],
+  ["FG 114", "https://drive.google.com/drive/folders/15lgKQfgpmkoFFwsTO2uIdKJMmrkw8oKN?usp=drive_link"],
+  ["QUANTUM - PLAX", "https://drive.google.com/drive/folders/1IlqJLV5EcseCzUxTeqw3O-c_up6RmDT0?usp=sharing"],
+  ["BELMENN", "https://drive.google.com/drive/folders/1ROseZ8mK5Y8oUMvsLO2waGtrdLLcccQi"],
+  ["BEM MORAR", "https://drive.google.com/drive/folders/11z7PtaepOZTyV4Ft1YhyA7FDYz2mBs_4?hl=pt-BR"],
+  ["HALSTEN", "https://linktr.ee/halsten.corretores"],
+  ["FONTANA", "https://drive.google.com/drive/folders/19KsYoOt1Z6U2yOJtvV88OtbG6EOUmmIo"],
+  ["FORSEN", "https://corretores.forsenempreendimentos.com.br/login"],
+  ["GOMES INCORPORADORA", "https://drive.google.com/drive/folders/1owxVpUncEoT2V_ZZnJRUN0TFmBJyNHCg?hl=pt_BR"],
+  ["GRUPO JM", "https://www.grupojmemp.com.br/"],
+  ["VICARI", "https://drive.google.com/drive/folders/1Yq3X-4M-Rr0ggUMLg4ZaRGD0tL7ukSDI"],
+  ["HAFFEMAN - MOLINARA", "https://drive.google.com/drive/folders/1xobSR87aYbCmR4_IBKUOstIvjaIufk92"],
+  ["HAUSCON", "https://drive.google.com/drive/folders/1C1RPV9wI8t03zAuAomNqA9u6TSgsVeLg"],
+  ["HN EMPREENDIMENTOS", "https://drive.google.com/drive/folders/132hRQZAnMJErt_g2rNU8pyVZ1bi36j6b"],
+  ["INCORPOSUL", "https://corretor.incorposul.com.br/login/"],
+  ["INFRASUL", "https://drive.google.com/drive/folders/1Z-HKEUMQgLGvQOnLlOuGp1jyJchEE377"],
+  ["MCORP", "https://drive.google.com/drive/folders/1aeXSCPz5XEcIMWLymTfGVM-XnoF-QnpF"],
+  ["RUBRIC", "https://drive.google.com/drive/folders/1uteZq06GBNnhRjd7vgxab6efeBj-p_zv"],
+  ["SOPH", "https://drive.google.com/drive/folders/1--uDRMq2H9lg4Qyt58eCJzPerTUdy12J"],
+  ["SUMAY", "https://drive.google.com/drive/folders/1XtGgnVl1BlvLE55Z3a94gUtP6OmWFEVz"],
+  ["VICI", "https://drive.google.com/drive/folders/1jB3mQCvyOkEivt49SoXW7dXQNs770IPA"],
+  ["VIP EMPREENDIMENTOS", "https://drive.google.com/drive/folders/1WIxuCpX4uEOFbzgA1eoACMlQPRrwMXM7"],
+  ["VOLPI", "https://onedrive.live.com/?id=5995B402B8D29CCB!61570&cid=5995B402B8D29CCB&redeem=aHR0cHM6Ly8xZHJ2Lm1zL2YvYy81OTk1YjQwMmI4ZDI5Y2NiL0VzdWMwcmdDdEpVZ2dGbUM4QUFBQUFBQms4WFZDNk9FcE1DcnB1UEtxdjJScHc_ZT1TMHRyWHE"],
+  ["VSK", "https://drive.google.com/drive/folders/1V3wpDH_amMuIHjHJUQctu22qjKlJCECP"],
+  ["H.MARCATO", "https://hmarcatoemp.sharepoint.com/:f:/s/hmarcato/EqujQnNBmU9CgmkISW1a4nIBjk53HlLLt9ODxPtlAzXX0A?e=UEYagw"],
+  ["NOVAES CONSTRUTORA", "https://drive.google.com/drive/folders/1DuiNlyF8Kg_5YfBCtXiYCgILFWU3XtsU"],
+  ["ROGUIMA", "https://drive.google.com/drive/u/1/folders/1C6Rc_YcpYghgRZ0E04oQNB_Muy3amxWS"],
+];
+
+const sem = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function origem(url){
+  const h = new URL(url).hostname;
+  if (h.includes("drive.google")) return ["Google Drive", "#1fa463"];
+  if (h.includes("sharepoint")) return ["SharePoint", "#0f78d4"];
+  if (h.includes("onedrive")) return ["OneDrive", "#0f78d4"];
+  if (h.includes("linktr.ee")) return ["Linktree", "#43e660"];
+  if (url.includes("login")) return ["Portal do corretor", "#c49a6c"];
+  return ["Site", "#c49a6c"];
+}
+
+const dados = CONSTRUTORAS
+  .map(([nome, url]) => ({ nome, url, chave: sem(nome), tipo: origem(url) }))
+  .sort((a, b) => a.chave.localeCompare(b.chave, "pt-BR"));
+
+const $lista = document.getElementById("lista");
+const $q = document.getElementById("q");
+
+function destaca(nome, termo){
+  if (!termo) return esc(nome);
+  const i = sem(nome).indexOf(termo);
+  if (i < 0) return esc(nome);
+  return esc(nome.slice(0, i)) + "<mark>" + esc(nome.slice(i, i + termo.length)) + "</mark>" + esc(nome.slice(i + termo.length));
+}
+
+function render(){
+  const termo = sem($q.value.trim());
+  const itens = dados.filter(d => !termo || d.chave.includes(termo));
+  let html = "", letraAtual = "", n = 0;
+  for (const d of itens){
+    const l = d.chave[0].toUpperCase();
+    if (!termo && l !== letraAtual){ letraAtual = l; html += `<div class="letra">${l}</div>`; }
+    html += `<a class="item" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" data-nome="${esc(d.nome)}" style="animation-delay:${Math.min(n++ * 28, 700)}ms;--c:${d.tipo[1]}">
+      <span class="ini">${esc(d.nome[0])}</span>
+      <span class="txt"><strong>${destaca(d.nome, termo)}</strong><small>${d.tipo[0]}</small></span>
+      <span class="seta">›</span></a>`;
+  }
+  $lista.innerHTML = html;
+  document.getElementById("vazio").style.display = itens.length ? "none" : "block";
+  document.getElementById("contagem").textContent = termo
+    ? `${itens.length} resultado${itens.length === 1 ? "" : "s"}`
+    : `${dados.length} construtoras`;
+  document.getElementById("limpar").classList.toggle("on", !!$q.value);
+  document.getElementById("blocoRecentes").hidden = !!termo || !lerRecentes().length;
+}
+
+/* Recentes (ficam salvos só neste aparelho) */
+const CHAVE = "construtoras-recentes";
+function lerRecentes(){ try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { return []; } }
+function salvaRecente(nome){
+  const r = [nome, ...lerRecentes().filter(x => x !== nome)].slice(0, 6);
+  try { localStorage.setItem(CHAVE, JSON.stringify(r)); } catch {}
+  mostraRecentes();
+}
+function mostraRecentes(){
+  const r = lerRecentes().map(n => dados.find(d => d.nome === n)).filter(Boolean);
+  document.getElementById("recentes").innerHTML = r.map(d =>
+    `<a class="chip" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" data-nome="${esc(d.nome)}"><i>${esc(d.nome[0])}</i>${esc(d.nome)}</a>`).join("");
+  document.getElementById("blocoRecentes").hidden = !r.length || !!$q.value.trim();
+}
+
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-nome]");
+  if (!a) return;
+  if (a.classList.contains("item")){
+    const r = a.getBoundingClientRect();
+    a.style.setProperty("--x", (e.clientX - r.left) + "px");
+    a.style.setProperty("--y", (e.clientY - r.top) + "px");
+    a.classList.add("toque");
+    setTimeout(() => a.classList.remove("toque"), 60);
+  }
+  setTimeout(() => salvaRecente(a.dataset.nome), 300);
+});
+
+$q.addEventListener("input", render);
+$q.addEventListener("keydown", e => {
+  if (e.key === "Enter"){ const p = $lista.querySelector(".item"); if (p) p.click(); }
+});
+document.getElementById("limpar").addEventListener("click", () => { $q.value = ""; render(); $q.focus(); });
+window.addEventListener("scroll", () => document.body.classList.toggle("rolou", scrollY > 160), { passive: true });
+
+mostraRecentes();
+render();
+</script>
+</body>
+</html>
