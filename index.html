@@ -199,16 +199,20 @@ const CONSTRUTORAS = [
   ["NOVAES CONSTRUTORA", "https://drive.google.com/drive/folders/1DuiNlyF8Kg_5YfBCtXiYCgILFWU3XtsU"],
   ["ROGUIMA", "https://drive.google.com/drive/u/1/folders/1C6Rc_YcpYghgRZ0E04oQNB_Muy3amxWS"],
   ["BENJAMIN CORPORATE", "https://drive.google.com/drive/folders/1yXzBzxayhk2RPFMdwXdwpCATsVJriFBh"],
+  ["LOUVIER", "https://1drv.ms/f/c/dcf7e1205af16baa/IgAq5kVEf4b7S5WOjj6qInejAfFiTSKGW4boF72ycivO5Qo?e=u8kOEs"],
+  ["VITREO", "https://drive.google.com/drive/folders/13fScHVb1tGjXsmKcY_cUEpdgixv9DIxr"],
+  ["SARTORI - AMÉRICA GREEN PARK", "sartori-america-green-park.pdf"],
 ];
 
 const sem = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function origem(url){
-  const h = new URL(url).hostname;
+  if (url.toLowerCase().endsWith(".pdf")) return ["PDF · Tabela de valores", "#b4472f"];
+  const h = new URL(url, location.href).hostname;
   if (h.includes("drive.google")) return ["Google Drive", "#1fa463"];
   if (h.includes("sharepoint")) return ["SharePoint", "#0f78d4"];
-  if (h.includes("onedrive")) return ["OneDrive", "#0f78d4"];
+  if (h.includes("onedrive") || h === "1drv.ms") return ["OneDrive", "#0f78d4"];
   if (h.includes("linktr.ee")) return ["Linktree", "#43e660"];
   if (url.includes("login")) return ["Portal do corretor", "#c49a6c"];
   return ["Site", "#c49a6c"];
