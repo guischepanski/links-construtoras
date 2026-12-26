@@ -202,6 +202,14 @@ const CONSTRUTORAS = [
   ["LOUVIER", "https://1drv.ms/f/c/dcf7e1205af16baa/IgAq5kVEf4b7S5WOjj6qInejAfFiTSKGW4boF72ycivO5Qo?e=u8kOEs"],
   ["VITREO", "https://drive.google.com/drive/folders/13fScHVb1tGjXsmKcY_cUEpdgixv9DIxr"],
   ["SARTORI - AMÉRICA GREEN PARK", "sartori-america-green-park.pdf"],
+  ["SINERCON", "https://1drv.ms/f/c/270e8d5c9f2315e8/EugVI59cjQ4ggCc7DwUAAAABNyY8Lc6QdSs8arShUyLAFw?e=KmwuDe"],
+  ["CV INCORPORADORA", "https://drive.google.com/drive/folders/1PrxqEQI683DJR0AYocbdUbSFEn6hIEet?usp=sharing"],
+  ["MARSCHELL - NEUBECH", "https://www.dropbox.com/scl/fo/2qnq56vfmu3c74928wxz5/h?rlkey=r8br9p5nnh1gsxs552wrr5ugw&st=ssncofop&dl=0"],
+  ["MARSCHELL - MENDOZA", "https://www.dropbox.com/scl/fo/g6vva9vufqpz7495t5rlp/h?rlkey=i4u8fatvcn4dt3r0x5rlibjt4&st=4k8qlhi7&dl=0"],
+  ["MARSCHELL - VILLA BELLA", "https://www.dropbox.com/scl/fo/qhgwdr1b4pvx2etqbtfjl/h?rlkey=w34n5h3h19amm1s5caaz6abmk&st=935ix0fh&dl=0"],
+  ["MARSCHELL - SAUSALITO", "https://www.dropbox.com/scl/fo/7qls3ru4hwc4uvpla7tyz/h?rlkey=2rlxgapw9j148e64clv1j2byf&st=cz3g1r2l&dl=0"],
+  ["MARSCHELL - ALGARVE", "https://www.dropbox.com/scl/fo/w9eoir2kdmgx0f24q40l7/ALRiZYKvps23YC7blhsD4NQ?rlkey=yyjdhz7qn0n1xj3j6d1x8f76o&st=anicyjc4&dl=0"],
+  ["MARSCHELL - BRISA DO MAR", "https://www.dropbox.com/scl/fo/ypldgnwvvznsre9xwb078/APbaR39_7cP9StVW0RA80As?rlkey=qhc6n3jqy82t3o71vg8k05zzs&st=nsj28q62&dl=0"],
 ];
 
 const sem = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -213,6 +221,7 @@ function origem(url){
   if (h.includes("drive.google")) return ["Google Drive", "#1fa463"];
   if (h.includes("sharepoint")) return ["SharePoint", "#0f78d4"];
   if (h.includes("onedrive") || h === "1drv.ms") return ["OneDrive", "#0f78d4"];
+  if (h.includes("dropbox")) return ["Dropbox", "#0061ff"];
   if (h.includes("linktr.ee")) return ["Linktree", "#43e660"];
   if (url.includes("login")) return ["Portal do corretor", "#c49a6c"];
   return ["Site", "#c49a6c"];
